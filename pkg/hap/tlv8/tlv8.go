@@ -55,10 +55,10 @@ func Marshal(v any) ([]byte, error) {
 	return nil, errors.New("tlv8: not implemented: " + kind.String())
 }
 
-// separator between repeated TLV items. Real HomeKit accessories (and the
-// golden dumps in accessory_test) use type 0x00 with length 0. Unmarshal still
-// accepts 0x00, 0xFF and other values for interoperability.
-const separator = 0x00
+// separator between repeated TLV items. The documentation is ambiguous
+// (0x00, 0xFF and even 0x05 appear in the wild); HAP pairing uses 0xFF and
+// HomeKit controllers accept it for camera TLVs too. Unmarshal accepts any.
+const separator = 0xFF
 
 func appendSlice(b []byte, value reflect.Value) ([]byte, error) {
 	for i := 0; i < value.Len(); i++ {
